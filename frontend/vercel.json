@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "env": {
+    "VITE_API_URL": "http://localhost:3001/api",
+    "VITE_STRIPE_PUBLISHABLE_KEY": "pk_test_51SVvPoJHmy6qbTcmi30L4buSiPKm1QPPIHNU0829NOmti1U5WaTJhRKY21D4gemR59sU1DHh8iBRYvYFrtJkIhWI00pZAwhaUb"
+  }
+}

@@ -126,9 +126,19 @@ const getRoom = async (req, res) => {
       return res.status(403).json({ error: 'No access to this stream' });
     }
 
-    // Generate token for Daily.co
-    // In production, this would be created by Daily.co API
-    const token = Buffer.from(`user-${userId}`).toString('base64');
+    // Generate Daily.co meeting token
+    let token = null;
+    if (event.daily_room_name) {
+      const tokenResponse = await makeDailyCoRequest('POST', '/meeting-tokens', {
+        properties: {
+          room_name: event.daily_room_name,
+          user_name: req.user.name || `User ${userId}`,
+          is_owner: isArtist,
+          enable_screenshare: isArtist,
+        }
+      });
+      token = tokenResponse.token || null;
+    }
 
     res.json({
       event,

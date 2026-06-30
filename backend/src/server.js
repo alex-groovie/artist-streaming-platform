@@ -11,11 +11,13 @@ const ticketRoutes = require('./routes/tickets');
 const paymentRoutes = require('./routes/payments');
 const streamingRoutes = require('./routes/streaming');
 
+const { handleWebhook } = require('./controllers/paymentController');
+
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Webhook route (must be before express.json() middleware)
-app.use('/api/payments/webhook', paymentRoutes);
+// Stripe webhook — must receive raw Buffer before any body parser
+app.post('/api/payments/webhook', express.raw({ type: 'application/json' }), handleWebhook);
 
 // Security Middleware
 app.use(helmet()); // Add security headers
